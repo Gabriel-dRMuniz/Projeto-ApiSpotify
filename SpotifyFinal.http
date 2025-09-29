@@ -1,0 +1,6 @@
+@SpotifyFinal_HostAddress = http://localhost:5268
+
+GET {{SpotifyFinal_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
