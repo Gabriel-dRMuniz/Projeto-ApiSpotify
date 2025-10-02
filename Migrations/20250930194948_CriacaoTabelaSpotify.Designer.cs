@@ -11,8 +11,8 @@ using Spotify.Context;
 namespace SpotifyFinal.Migrations
 {
     [DbContext(typeof(SpotifyContext))]
-    [Migration("20250929184846_CriarTabelaSportify")]
-    partial class CriarTabelaSportify
+    [Migration("20250930194948_CriacaoTabelaSpotify")]
+    partial class CriacaoTabelaSpotify
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

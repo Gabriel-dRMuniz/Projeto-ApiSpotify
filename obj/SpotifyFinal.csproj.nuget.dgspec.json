@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\429434624\\Documents\\SpotifyFinal\\SpotifyFinal.csproj": {}
+    "C:\\Users\\gabri\\Documents\\Spotify\\SpotifyFinal.csproj": {}
   },
   "projects": {
-    "C:\\Users\\429434624\\Documents\\SpotifyFinal\\SpotifyFinal.csproj": {
+    "C:\\Users\\gabri\\Documents\\Spotify\\SpotifyFinal.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\429434624\\Documents\\SpotifyFinal\\SpotifyFinal.csproj",
+        "projectUniqueName": "C:\\Users\\gabri\\Documents\\Spotify\\SpotifyFinal.csproj",
         "projectName": "SpotifyFinal",
-        "projectPath": "C:\\Users\\429434624\\Documents\\SpotifyFinal\\SpotifyFinal.csproj",
-        "packagesPath": "C:\\Users\\429434624\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\429434624\\Documents\\SpotifyFinal\\obj\\",
+        "projectPath": "C:\\Users\\gabri\\Documents\\Spotify\\SpotifyFinal.csproj",
+        "packagesPath": "C:\\Users\\gabri\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\gabri\\Documents\\Spotify\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\429434624\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\gabri\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -37,7 +37,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -77,7 +78,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.302/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

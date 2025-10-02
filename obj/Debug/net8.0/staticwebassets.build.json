@@ -1,11 +1,1 @@
-{
-  "Version": 1,
-  "Hash": "WdZtu1MR6G751CcAllJTOr4dIc8zIJ7D1FfeD4NNpaI=",
-  "Source": "SpotifyFinal",
-  "BasePath": "_content/SpotifyFinal",
-  "Mode": "Default",
-  "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": []
-}
+{"Version":1,"Hash":"C4+jOqg0/4dzkb6MVCt3HvnuowkV2FSAn1ZdEjo/FP0=","Source":"SpotifyFinal","BasePath":"_content/SpotifyFinal","Mode":"Default","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[{"Name":"SpotifyFinal\\wwwroot","Source":"SpotifyFinal","ContentRoot":"C:\\Users\\gabri\\Documents\\Spotify\\wwwroot\\","BasePath":"_content/SpotifyFinal","Pattern":"**"}],"Assets":[],"Endpoints":[]}

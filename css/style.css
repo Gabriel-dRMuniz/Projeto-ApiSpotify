@@ -1,116 +1,165 @@
+/* Reset básico */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background: #121212;
+    background-color: #121212;
     color: #fff;
-    min-height: 100vh;
+    line-height: 1.6;
 }
 
 header {
-    background: #1DB954;
+    background-color: #1db954;
     padding: 20px;
     text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 header h1 {
-    color: #fff;
     font-size: 2rem;
 }
 
-main {
+/* Formulário */
+.form-section {
+    max-width: 500px;
+    margin: 30px auto;
+    background-color: #1e1e1e;
     padding: 20px;
-    max-width: 1000px;
-    margin: 0 auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
+.form-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1db954;
 }
 
-form input, form button {
+.form-section label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+.form-section input[type="text"] {
+    width: 100%;
     padding: 10px;
-    border-radius: 5px;
+    border-radius: 10px;
     border: none;
-    font-size: 1rem;
-}
-
-form input {
-    flex: 1 1 200px;
-}
-
-form button {
-    background: #1DB954;
+    margin-bottom: 10px;
+    background-color: #2a2a2a;
     color: #fff;
-    cursor: pointer;
-    transition: 0.3s;
 }
 
-form button:hover {
-    background: #1ed760;
+/* Botões de arquivo e submit */
+.custom-file-label,
+button[type="submit"] {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, #1db954, #1ed760);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.custom-file-label:hover,
+button[type="submit"]:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Inputs de arquivo ocultos */
+#arquivo,
+#capa {
+    display: none;
+}
+
+/* Texto exibido ao lado do botão */
+#arquivoNome,
+#capaNome {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* Lista de músicas */
+.musicas-section {
+    max-width: 900px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.musicas-section h2 {
+    margin-bottom: 20px;
+    color: #1db954;
 }
 
 .musicas-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 20px;
 }
 
 .musica-card {
-    background: #181818;
-    border-radius: 10px;
-    padding: 15px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    text-align: center;
-    transition: transform 0.3s;
-}
-
-.musica-card:hover {
-    transform: translateY(-5px);
+    background-color: #1e1e1e;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .musica-card img {
-    width: 100%;
-    max-width: 200px;
+    width: 80px;
+    height: 80px;
     border-radius: 10px;
-    margin-bottom: 10px;
+    object-fit: cover;
+    margin-right: 15px;
 }
 
-.musica-card h3 {
-    font-size: 1.1rem;
+.musica-info {
+    flex: 1;
+    text-align: left;
+}
+
+.musica-info h3 {
     margin-bottom: 5px;
+    color: #1db954;
 }
 
-.musica-card p {
+.musica-info p {
+    margin-bottom: 5px;
+    color: #ccc;
     font-size: 0.9rem;
-    margin-bottom: 5px;
 }
 
 .musica-card audio {
     width: 100%;
-    margin-top: 10px;
+    margin-top: 5px;
 }
 
-.musica-card button {
-    margin-top: 10px;
-    background: #ff4c4c;
+.remover-btn {
+    background-color: #ff4b5c;
     border: none;
-    padding: 8px 12px;
-    border-radius: 5px;
+    border-radius: 20px;
+    padding: 8px 15px;
     color: #fff;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.3s ease;
 }
 
-.musica-card button:hover {
-    background: #ff1c1c;
+.remover-btn:hover {
+    background-color: #ff1f3d;
+    transform: scale(1.05);
 }

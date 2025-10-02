@@ -1,8 +1,25 @@
 const apiUrl = 'http://localhost:5268/api/musicas';
 
+// Função auxiliar para gerar URL completa
+const getFullUrl = (path) => `http://localhost:5268${path}`;
+
+// Mostrar nome do arquivo selecionado
+const arquivoInput = document.getElementById('arquivo');
+const arquivoNome = document.getElementById('arquivoNome');
+arquivoInput?.addEventListener('change', () => {
+    arquivoNome.textContent = arquivoInput.files[0]?.name || "Nenhum arquivo selecionado";
+});
+
+const capaInput = document.getElementById('capa');
+const capaNome = document.getElementById('capaNome');
+capaInput?.addEventListener('change', () => {
+    capaNome.textContent = capaInput.files[0]?.name || "Nenhum arquivo selecionado";
+});
+
 // Listar músicas
 async function listarMusicas() {
     const container = document.getElementById('musicas');
+    if (!container) return;
     container.innerHTML = '';
 
     try {
@@ -14,18 +31,25 @@ async function listarMusicas() {
             const card = document.createElement('div');
             card.className = 'musica-card';
             card.innerHTML = `
-                <img src="http://localhost:5268/uploads/${m.capa}" alt="${m.titulo}">
-                <h3>${m.titulo}</h3>
-                <p>${m.artista}</p>
-                <p>[${m.tipo}]</p>
-                <audio controls>
-                    <source src="http://localhost:5268/uploads/${m.arquivo}" type="audio/mpeg">
-                    Seu navegador não suporta o elemento de áudio.
-                </audio>
-                <button onclick="removerMusica(${m.id})">Remover</button>
+                <img src="${getFullUrl(m.capa)}" alt="${m.nome}">
+                <div class="musica-info">
+                    <h3>${m.nome}</h3>
+                    <p>${m.artista}</p>
+                    <p>[${m.tipo}]</p>
+                    <audio controls>
+                        <source src="${getFullUrl(m.link)}" type="audio/mpeg">
+                        Seu navegador não suporta o elemento de áudio.
+                    </audio>
+                </div>
+                <button class="remover-btn" onclick="removerMusica(${m.id})">Remover</button>
             `;
             container.appendChild(card);
         });
+
+        // Centralizar título
+        const h2 = document.querySelector('.musicas-section h2');
+        if (h2) h2.style.textAlign = 'center';
+
     } catch (error) {
         console.error('Erro ao listar músicas:', error);
         alert('Não foi possível carregar as músicas.');
@@ -36,14 +60,14 @@ async function listarMusicas() {
 async function adicionarMusica(event) {
     event.preventDefault();
 
-    const titulo = document.getElementById('titulo').value;
-    const artista = document.getElementById('artista').value;
-    const tipo = document.getElementById('tipo').value;
-    const arquivo = document.getElementById('arquivo').files[0];
-    const capa = document.getElementById('capa').files[0];
+    const titulo = document.getElementById('titulo')?.value;
+    const artista = document.getElementById('artista')?.value;
+    const tipo = document.getElementById('tipo')?.value;
+    const arquivo = arquivoInput?.files[0];
+    const capa = capaInput?.files[0];
 
-    if (!arquivo || !capa) {
-        alert('Selecione um arquivo de música e uma capa.');
+    if (!titulo || !artista || !tipo || !arquivo || !capa) {
+        alert('Preencha todos os campos e selecione os arquivos.');
         return;
     }
 
@@ -56,10 +80,17 @@ async function adicionarMusica(event) {
 
     try {
         const response = await fetch(apiUrl, { method: 'POST', body: formData });
-        if (!response.ok) throw new Error(`Erro HTTP! Status: ${response.status}`);
 
-        document.getElementById('formMusica').reset();
-        listarMusicas();
+        // Aceita qualquer status de sucesso 2xx
+        if (response.status >= 200 && response.status < 300) {
+            document.getElementById('formMusica').reset();
+            arquivoNome.textContent = "Nenhum arquivo selecionado";
+            capaNome.textContent = "Nenhum arquivo selecionado";
+            listarMusicas();
+        } else {
+            const msg = await response.text();
+            throw new Error(msg || `Erro HTTP! Status: ${response.status}`);
+        }
     } catch (error) {
         console.error('Erro ao adicionar música:', error);
         alert('Não foi possível adicionar a música.');
@@ -70,13 +101,19 @@ async function adicionarMusica(event) {
 async function removerMusica(id) {
     try {
         const response = await fetch(`${apiUrl}/${id}`, { method: 'DELETE' });
-        if (!response.ok) throw new Error(`Erro HTTP! Status: ${response.status}`);
+
+        if (!response.ok) {
+            const msg = await response.text();
+            throw new Error(msg || `Erro HTTP! Status: ${response.status}`);
+        }
+
         listarMusicas();
     } catch (error) {
         console.error('Erro ao remover música:', error);
-        alert('Não foi possível remover a música.');
+        alert('Não foi possível remover a música. Verifique se o arquivo não está em uso.');
     }
 }
 
-document.getElementById('formMusica').addEventListener('submit', adicionarMusica);
-window.onload = listarMusicas;
+// Eventos
+document.getElementById('formMusica')?.addEventListener('submit', adicionarMusica);
+window.addEventListener('DOMContentLoaded', listarMusicas);
