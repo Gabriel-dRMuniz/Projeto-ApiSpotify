@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spotify Clone</title>
 <link rel="stylesheet" href="/css/style.css">
+<link rel="icon" href="spotify.png">
 </head>
 <body>
 
@@ -13,29 +14,32 @@
 </header>
 
 <main>
+    <!-- Formulário de Adição -->
     <section class="form-section">
-    <h2>Adicionar Música</h2>
-    <form id="formMusica" enctype="multipart/form-data">
-        <label for="titulo">Nome da Música</label>
-        <input type="text" id="titulo" placeholder="Nome da música" required>
+        <h2>Adicionar Música</h2>
+        <form id="formMusica" enctype="multipart/form-data">
+            <label for="titulo">Nome da Música</label>
+            <input type="text" id="titulo" placeholder="Nome da música" required>
 
-        <label for="artista">Artista</label>
-        <input type="text" id="artista" placeholder="Artista" required>
+            <label for="artista">Artista</label>
+            <input type="text" id="artista" placeholder="Artista" required>
 
-        <label for="tipo">Tipo / Gênero</label>
-        <input type="text" id="tipo" placeholder="Tipo / Gênero" required>
+            <label for="tipo">Tipo / Gênero</label>
+            <input type="text" id="tipo" placeholder="Tipo / Gênero" required>
 
-        <label class="custom-file-label" for="arquivo">Escolher Arquivo de Música</label>
-        <input type="file" id="arquivo" accept="audio/*" required>
+            <label class="custom-file-label" for="arquivo">Escolher Arquivo de Música</label>
+            <input type="file" id="arquivo" accept="audio/*" required>
+            <span id="arquivoNome">Nenhum arquivo selecionado</span>
 
-        <label class="custom-file-label" for="capa">Escolher Capa da Música</label>
-        <input type="file" id="capa" accept="image/*" required>
+            <label class="custom-file-label" for="capa">Escolher Capa da Música</label>
+            <input type="file" id="capa" accept="image/*" required>
+            <span id="capaNome">Nenhum arquivo selecionado</span>
 
-        <button type="submit">Adicionar Música</button>
-    </form>
-</section>
+            <button type="submit">Adicionar Música</button>
+        </form>
+    </section>
 
-
+    <!-- Lista de músicas -->
     <section class="musicas-section">
         <h2>Músicas</h2>
         <div id="musicas" class="musicas-container"></div>
